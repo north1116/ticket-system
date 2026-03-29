@@ -1,0 +1,13 @@
+<div>
+<h1>Dashboard</h1>
+<div><%= link_to "All Events List", events_path %></div>
+<div><%= link_to "Your Books List", books_path %></div>
+<br/>
+<div>
+  <% if authenticated? %>
+    <%= button_to "Sign Out", session_path, method: :delete  %>
+  <% else %>
+    <%= link_to "Sign In", login_path %>
+  <% end %>
+</div>
+</div>

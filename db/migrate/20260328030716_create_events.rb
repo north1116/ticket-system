@@ -1,0 +1,10 @@
+class CreateEvents < ActiveRecord::Migration[8.1]
+  def change
+    create_table :events do |t|
+      t.string :event_name, null: false
+      t.datetime :event_date, null: false
+      t.integer :capacity, null: false
+      t.timestamps
+    end
+  end
+end

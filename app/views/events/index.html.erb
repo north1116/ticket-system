@@ -1,0 +1,23 @@
+<div>
+    <h1>List of Concert Events</h1>
+
+    <table>
+    <tr>
+        <th>Event Name</th>
+        <th>Event Date</th>
+        <th>Event Capacity</th>
+        <th>Remaining Seat</th>
+        <th>Book Now!</th>
+    </tr>
+    <% @events.each do |event| %>
+        <tr>
+            <td><%= event.event_name %></td>
+            <td><%= event.event_date %></td>
+            <td><%= event.capacity %></td>
+            <td><%= event.remaining_seat_count %></td>
+            <td><%= link_to "Book This Event", new_event_book_path(event_id: event.id), class: "btn btn-primary" %></td>
+        </tr>
+    <% end %>
+    </table>
+</div>
+<%= link_to "Back", dashboard_path %>

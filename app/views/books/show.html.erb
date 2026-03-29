@@ -1,0 +1,14 @@
+<h1><%= @event.event_name %></h1>
+<h1><%= @event.event_date %></h1>
+
+<div>
+book seat number
+</div>
+<% @seats.each do |seat| %>
+    <div>
+    <%= seat.seat_code %>
+    </div>
+<% end %>
+
+<h1>Booked by: <%= @book_user.name %></h1>
+<%= link_to "Back", books_path %>

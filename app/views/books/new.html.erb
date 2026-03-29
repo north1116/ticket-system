@@ -1,0 +1,39 @@
+<h1>create Booking</h1>
+
+<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+<h1><%= @current_user.name %></h1>
+<div>event name <%= @event.event_name %></div>
+<div>event date <%= @event.event_date %></div>
+<div>event quantity <%= @event.remaining_seat_count %></div>
+
+
+<%= form_with model: [@event, @book] do |f| %>
+  <div>
+  <span>Booker email: </span>
+      <%= f.email_field :booker_email, required: true, placeholder: "Booker Email" %>
+  </div>
+
+
+  <div>
+    Choose Your Seats (Note: First row in at front of state) 
+  </div>
+  <% @seats.group_by(&:row).each do |row, seats| %>
+    <div style="margin-bottom: 10px;">
+      <strong>Row <%= row %></strong><br>
+
+      <% seats.each do |seat| %>
+        <% booked = @booked_seat_ids.include?(seat.id) %>
+
+        <label style="margin-right: 10px;">
+          <%= check_box_tag "seat_ids[]", seat.id, false, disabled: booked %>
+          <%= "#{seat.row}#{seat.number}" %>
+          <% if booked %> (Booked) <% end %>
+        </label>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= f.submit "Create Booking" %>
+<% end %>
+
+<%= link_to "Back", events_path %>
