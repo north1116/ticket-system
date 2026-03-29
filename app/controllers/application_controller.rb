@@ -15,7 +15,6 @@ class ApplicationController < ActionController::Base
 
     Rails.logger.debug @current_user
     if @current_user.blank?
-      # terminate_session
       redirect_to new_session_path, status: :see_other
     end
   end

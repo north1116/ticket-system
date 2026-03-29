@@ -7,7 +7,6 @@ class BooksController < ApplicationController
 
     # set default value
     @book.booker_email = @current_user.email_address
-    # @book.book_quantity = 1
     @seats = @event.seats.order(:row, :number)
     @booked_seat_ids = Ticket.where(event_id: @event.id).pluck(:seat_id)
     @book.event = @event
