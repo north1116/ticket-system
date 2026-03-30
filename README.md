@@ -42,22 +42,41 @@ sudo systemctl start mysql.service
 then in cmd that you cd to this repo run
 bundle install
 
+<!-- for MacOS -->
+<!-- install rbenv -->
+brew update
+brew install rbenv ruby-build
+
+<!-- add shell -->
+echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.zshrc
+echo 'eval "$(rbenv init - zsh)"' >> ~/.zshrc
+source ~/.zshrc
+
+<!-- Install Ruby 3.4.9 -->
+rbenv install 3.4.9
+in case that want to set this version as global rbenv global 3.4.9
+
+gem install bundler
+gem install rails
+rbenv rehash
+
+<!-- then cd to project directory and run -->
+bundle install
+<!-- and instead of run using rails (rails s rails db:migrate) replace rails with bin/rails instead. -->
+
 * Database creation
 after that create .env file add set mysql user name and password as env-example.txt file
 DATABASE_USERNAME is your database usermane
 DATABASE_PASSWORD is your password
 
-then run
+* Database initialization
 rails db:create
 rails db:migrate
-
-* Database initialization
 rails db:reset 
 <!-- or -->
-rails db:seed
 
 after initialization
-start server run rails s
+start server run rails s (in MacOS use bin/rails s)
 and then access http://localhost:3000/ and login with email and password that following seed.rb file
 
 
