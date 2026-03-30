@@ -16,16 +16,24 @@ using linux or MacOS to run project (for window you need to install WSL to use u
 for window install wsl first
 wsl --install --distribution Ubuntu-24.04
 
-install ruby using following command (ref: https://www.ruby-lang.org/en/documentation/installation/)
-sudo apt-get install ruby-full
+<!-- Install dependencies -->
+sudo apt install -y build-essential git curl \
+  libssl-dev libreadline-dev zlib1g-dev libsqlite3-dev
 
-install rails
-sudo apt update
-sudo apt install build-essential rustc libssl-dev libyaml-dev zlib1g-dev libgmp-dev git
-curl https://mise.run | sh
-echo 'eval "$(~/.local/bin/mise activate)"' >> ~/.bashrc
+<!-- Install rbenv -->
+sudo apt install rbenv -y
+echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
+echo 'eval "$(rbenv init - bash)"' >> ~/.bashrc
 source ~/.bashrc
-mise use -g ruby@3
+
+<!-- Install Ruby 3.4.9 -->
+rbenv install 3.4.9
+<!-- to set global run rbenv global 3.4.9-->
+
+<!-- install bundler and rails -->
+gem install bundler
+gem install rails
+rbenv rehash
 
 install mysql
 sudo apt install mysql-server
@@ -33,9 +41,6 @@ sudo systemctl start mysql.service
 
 then in cmd that you cd to this repo run
 bundle install
-
-
-
 
 * Database creation
 after that create .env file add set mysql user name and password as env-example.txt file
